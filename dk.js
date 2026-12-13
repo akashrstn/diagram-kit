@@ -302,7 +302,7 @@
       const view = new Set(focus);
       (spec.edges || []).forEach((e) => { if (focus.has(e.from) && now.has(e.to)) view.add(e.to); if (focus.has(e.to) && now.has(e.from)) view.add(e.from); });
       (f.show || []).forEach((id) => view.add(id));
-      const showSet = f.final ? now : view;
+      const showSet = f.final ? new Set(spec.nodes.map((n) => n.id)) : view; // final = the whole thing, even if earlier frames skipped parts
       const dimSet = f.final ? new Set() : new Set([...showSet].filter((id) => !focus.has(id)));
       const sub = { ...spec, nodes: spec.nodes.filter((n) => showSet.has(n.id)), edges: (spec.edges || []).filter((e) => showSet.has(e.from) && showSet.has(e.to)) };
       sub.groups = (spec.groups || []).filter((gr) => sub.nodes.some((n) => n.group === gr.id));

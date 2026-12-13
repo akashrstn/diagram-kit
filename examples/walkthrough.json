@@ -1,1 +1,139 @@
-{"title": "How the visuals setup works", "direction": "DOWN", "groups": [{"id": "rules", "label": "What Claude reads first"}, {"id": "out", "label": "Where it shows up"}], "nodes": [{"id": "you", "title": "You", "sub": "ask a question", "icon": "user"}, {"id": "set", "title": "Your settings", "sub": "every chat and thread", "icon": "settings", "group": "rules"}, {"id": "proj", "title": "Design rules", "sub": "Design.md in the vault", "icon": "file-text", "group": "rules"}, {"id": "skill", "title": "explain-visually", "sub": "the drawing rulebook", "icon": "pen-tool", "group": "rules"}, {"id": "claude", "title": "Claude", "sub": "plans the answer", "icon": "sparkles"}, {"id": "trig", "title": "Needs a picture?", "sub": "6 kinds of answer", "icon": "git-branch"}, {"id": "frames", "title": "One frame per step", "sub": "laid out by ELK", "icon": "layers"}, {"id": "chat", "title": "Chat", "sub": "inline visual", "icon": "message-square", "group": "out"}, {"id": "pc", "title": "Project chat", "sub": "widget", "icon": "layout-dashboard", "group": "out"}, {"id": "phone", "title": "Phone", "sub": "text line only", "icon": "smartphone", "group": "out"}], "edges": [{"from": "you", "to": "claude", "label": "question", "toSide": "WEST"}, {"from": "set", "to": "claude"}, {"from": "proj", "to": "claude"}, {"from": "skill", "to": "claude"}, {"from": "claude", "to": "trig"}, {"from": "trig", "to": "frames", "label": "yes"}, {"from": "frames", "to": "chat"}, {"from": "frames", "to": "pc"}, {"from": "frames", "to": "phone", "dashed": true}], "__frames": [{"title": "You ask, Claude answers", "add": ["you", "claude"], "text": "The part you know: a question goes in, an answer comes out. On its own, Claude only sometimes draws."}, {"title": "Three rulebooks are read first", "add": ["set", "proj", "skill"], "text": "Before writing, Claude reads your <b>settings</b>, this project's <b>Design rules</b> and the <b>explain-visually</b> skill. Until today none of them said draw."}, {"title": "It decides whether to draw", "add": ["trig"], "text": "If the answer has a process, structure, comparison, change, decision or mental model, it is drawn. Yes/no answers stay as text."}, {"title": "It plans one frame per step", "add": ["frames"], "text": "Every step of the explanation becomes a frame, with nothing cut to fit. The layout engine places the boxes, so labels never collide."}, {"title": "Where it shows up", "add": ["chat", "pc", "phone"], "text": "Inline in chat, as a widget in project chat. The phone app can't show pictures, so it gets the text line."}, {"title": "The whole thing", "final": true, "text": "Everything assembled: rules in, a decision, frames out to every screen."}]}
+{
+ "title": "How a web page loads",
+ "direction": "DOWN",
+ "groups": [
+  {
+   "id": "edge",
+   "label": "At the edge"
+  },
+  {
+   "id": "out",
+   "label": "What the browser gets"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "user",
+   "title": "Browser",
+   "sub": "types a URL",
+   "icon": "globe"
+  },
+  {
+   "id": "dns",
+   "title": "DNS",
+   "sub": "finds the server",
+   "icon": "map-pin",
+   "group": "edge"
+  },
+  {
+   "id": "cdn",
+   "title": "CDN cache",
+   "sub": "nearby copy",
+   "icon": "zap",
+   "group": "edge"
+  },
+  {
+   "id": "tls",
+   "title": "TLS",
+   "sub": "secure channel",
+   "icon": "lock",
+   "group": "edge"
+  },
+  {
+   "id": "srv",
+   "title": "Server",
+   "sub": "builds the page",
+   "icon": "server"
+  },
+  {
+   "id": "db",
+   "title": "Cache hit?",
+   "sub": "fresh enough",
+   "icon": "git-branch"
+  },
+  {
+   "id": "render",
+   "title": "Render",
+   "sub": "HTML and CSS",
+   "icon": "layers"
+  },
+  {
+   "id": "html",
+   "title": "HTML",
+   "sub": "structure",
+   "icon": "file-code",
+   "group": "out"
+  },
+  {
+   "id": "css",
+   "title": "Styles",
+   "sub": "layout and type",
+   "icon": "palette",
+   "group": "out"
+  },
+  {
+   "id": "js",
+   "title": "Scripts",
+   "sub": "loaded later",
+   "icon": "code",
+   "group": "out"
+  }
+ ],
+ "edges": [
+  {
+   "from": "user",
+   "to": "srv",
+   "label": "request",
+   "toSide": "WEST"
+  },
+  {
+   "from": "dns",
+   "to": "srv"
+  },
+  {
+   "from": "cdn",
+   "to": "srv"
+  },
+  {
+   "from": "tls",
+   "to": "srv"
+  },
+  {
+   "from": "srv",
+   "to": "db"
+  },
+  {
+   "from": "db",
+   "to": "render",
+   "label": "no"
+  },
+  {
+   "from": "render",
+   "to": "html"
+  },
+  {
+   "from": "render",
+   "to": "css"
+  },
+  {
+   "from": "render",
+   "to": "js",
+   "dashed": true
+  }
+ ],
+ "__frames_example": [
+  {
+   "title": "Browser asks",
+   "add": [
+    "user",
+    "srv"
+   ],
+   "text": "A request goes to the server."
+  },
+  {
+   "title": "The whole path",
+   "final": true,
+   "text": "Everything assembled."
+  }
+ ]
+}

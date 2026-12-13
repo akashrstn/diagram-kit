@@ -8,7 +8,7 @@ Clean box-and-arrow diagrams from a small JSON spec. Layout comes from ELK (laye
 
 ```html
 <div id="m"></div>
-<script src="https://cdn.jsdelivr.net/gh/akashrstn/diagram-kit@2.0.0/dk.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/akashrstn/diagram-kit@2.0.1/dk.min.js"></script>
 <script>
   DK.render(document.getElementById("m"), SPEC);          // one picture
   // DK.frames(document.getElementById("m"), SPEC, FRAMES); // step-by-step walkthrough
