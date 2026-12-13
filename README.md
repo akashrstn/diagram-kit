@@ -8,14 +8,14 @@ Clean box-and-arrow diagrams from a small JSON spec. Layout comes from ELK (laye
 
 ```html
 <div id="m"></div>
-<script src="https://cdn.jsdelivr.net/gh/akashrstn/diagram-kit@2.0.1/dk.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/akashrstn/diagram-kit@ebdd38fe07f8794dac64951114870a9beb78cf91/dk.min.js"></script>
 <script>
   DK.render(document.getElementById("m"), SPEC);          // one picture
   // DK.frames(document.getElementById("m"), SPEC, FRAMES); // step-by-step walkthrough
 </script>
 ```
 
-The script loads ELK, the icons and the font from jsDelivr by itself. To use other copies, set `window.DK_CDN = { elk, icon: name => url, font }` first.
+Pin to a commit (as above) so the code you load never changes under you. The script loads ELK, the icons and the font from jsDelivr by itself. To use other copies, set `window.DK_CDN = { elk, icon: name => url, font }` first.
 
 Theme variables it reads: `--text-primary`, `--text-secondary`, `--text-muted`, `--text-accent`, `--text-danger`, `--border` and `--surface-1`. You can override the accent and the warning colour with `--dk-accent` and `--dk-warn`.
 
